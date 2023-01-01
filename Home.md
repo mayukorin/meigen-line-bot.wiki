@@ -9,3 +9,6 @@ ngrok http 3000
 # LINE Developers
 
 https://developers.line.biz/console/channel/1657748186/messaging-api
+
+# Cloud Functions の特徴
+一度Crash すると，連続でやっても most_similar に時間かかる．
