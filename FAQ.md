@@ -1,0 +1,10 @@
+
+* `json.dumps({'most_fit_meigen': most_fit_meigen}, ensure_ascii=False) `の意味は？
+
+以下の型をjson 形式の str に変換する．
+
+![fff](https://user-images.githubusercontent.com/63027348/212540850-21165c70-7428-474f-8b9a-74723ac57e04.png)
+
+`ensure_ascii=False` は，非ASCII 文字（日本語など）をそのまま出力するために使う．デフォルトのtrueだと，エスケープ（使用できない文字を表記できるように）されてしまう．
+
+* 
