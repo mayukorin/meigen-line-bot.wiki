@@ -13,4 +13,14 @@
 
 * なぜ30sかかる？
 
-magnitude 形式の word2Vec を，
+magnitude 形式の word2Vec （0.8GB）をバケットから取り出すのに，30s かかっているから．
+
+* なぜバケットから取り出そうとしている？
+直接 word2Vec を Cloud functions 直下（ソースコードとか書いてある所）に入れることはできない（g1は容量制限で）．
+ストリームで，必要なやつだけ順に細切れに利用するようにしたら，ダウンロードしなくて済むから速いのかな？
+https://github.com/WorksApplications/chiVe
+```
+# HTTP上のリモートでのストリーム
+vectors = Magnitude("https://sudachi.s3-ap-northeast-1.amazonaws.com/chive/chive-1.1-mc90-aunit.magnitude", stream=True)
+vectors.query("徳島") # ローカルにファイルをダウンロードせず、ベクトルをすばやく取得
+```
