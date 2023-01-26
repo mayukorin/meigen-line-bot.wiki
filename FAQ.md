@@ -13,4 +13,4 @@
 
 * なぜ30sかかる？
 
-magnitude 形式の
+magnitude 形式の word2Vec を，
